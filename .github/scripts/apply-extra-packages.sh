@@ -130,8 +130,11 @@ if [ "${OPT_SSR_PLUS:-false}" = "true" ]; then
   # ssr-plus 硬依赖 dnsmasq-full，与基础配置中的 dnsmasq 互斥
   enable_pkg dnsmasq-full
   disable_pkg dnsmasq
-  # 默认组件：Xray + HTTP 代理为上游默认开；再补上 SSR libev 客户端/服务端
-  for sym in INCLUDE_ShadowsocksR_Libev_Client INCLUDE_ShadowsocksR_Libev_Server; do
+  # 默认组件：Xray 等为上游默认开；再补上 SSR libev 客户端/服务端。
+  # Shadowsocks 客户端/服务端必须显式选 NONE：上游默认选 Rust，
+  # 而本树预编译 Rust 工具链下 shadowsocks-rust 依赖不满足，
+  # 会导致 defconfig 把 luci-app-ssr-plus 整个丢掉（Builder #15）。
+  for sym in INCLUDE_Shadowsocks_NONE_Client INCLUDE_Shadowsocks_NONE_Server INCLUDE_ShadowsocksR_Libev_Client INCLUDE_ShadowsocksR_Libev_Server; do
     sed -i "/^# CONFIG_PACKAGE_luci-app-ssr-plus_${sym} is not set$/d; /^CONFIG_PACKAGE_luci-app-ssr-plus_${sym}=/d" "$CONFIG"
     echo "CONFIG_PACKAGE_luci-app-ssr-plus_${sym}=y" >> "$CONFIG"
     echo "  + luci-app-ssr-plus_${sym}"
