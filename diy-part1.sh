@@ -346,7 +346,7 @@ if [ "$ADD_SSR_PLUS" = "true" ]; then
   # helloworld master 登记的 simple-obfs 镜像哈希与实际下载不一致（Builder #16），修正之
   OBFS_MK="$PKG_DIR/helloworld/simple-obfs/Makefile"
   if [ -f "$OBFS_MK" ] && grep -q '0406ff9b03d8bb7e639b52818d2efbf4026f50a082a54a15d6b314db244d19b3' "$OBFS_MK"; then
-    sed -i 's/0406ff9b03d8bb7e639b52818d2efbf4026f50a082a54a15d6b314db244d19b3/7a0154d2de18373e52783d1b64cf52904471049c2d2c64f0b3323d7f430aa4275/' "$OBFS_MK"
+    sed -i 's/0406ff9b03d8bb7e639b52818d2efbf4026f50a082a54a15d6b314db244d19b3/7a0154d2de18373e52783d1b64cf5204471049c2d2c64f0b3323d7f430aa4275/' "$OBFS_MK"
     echo "✅ 已修正 simple-obfs PKG_MIRROR_HASH"
   fi
   echo "✅ 已就绪: luci-app-ssr-plus（fw876/helloworld）"
