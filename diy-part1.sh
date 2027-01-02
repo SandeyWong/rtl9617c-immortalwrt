@@ -276,6 +276,7 @@ fi
 ADD_ZEROTIER_LUCI="${ADD_ZEROTIER_LUCI:-true}"  # luci-app-zerotier（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
 
 ADD_PASSWALL2="${ADD_PASSWALL2:-false}"   # luci-app-passwall2
+ADD_SSR_PLUS="${ADD_SSR_PLUS:-false}"     # luci-app-ssr-plus（fw876/helloworld）
 ADD_OPENCLASH="${ADD_OPENCLASH:-false}"   # luci-app-openclash ⚠ 依赖 Ruby/Rust，编译极慢
 ADD_MOSDNS="${ADD_MOSDNS:-false}"         # luci-app-mosdns
 ADD_LUCKY="${ADD_LUCKY:-false}"           # luci-app-lucky（DDNS + 反向代理）
@@ -328,6 +329,21 @@ if [ "$ADD_PASSWALL2" = "true" ]; then
     echo "::error::openwrt-passwall-packages 拉取失败"
     exit 1
   fi
+fi
+
+# ---------------------------------------------------------
+# ssr-plus（fw876/helloworld：luci-app-ssr-plus 及配套包）
+# ---------------------------------------------------------
+if [ "$ADD_SSR_PLUS" = "true" ]; then
+  if ! clone https://github.com/fw876/helloworld "$PKG_DIR/helloworld" master; then
+    echo "::error::fw876/helloworld 拉取失败"
+    exit 1
+  fi
+  if [ ! -f "$PKG_DIR/helloworld/luci-app-ssr-plus/Makefile" ]; then
+    echo "::error::luci-app-ssr-plus Makefile 不存在（helloworld 仓库结构可能变化）"
+    exit 1
+  fi
+  echo "✅ 已就绪: luci-app-ssr-plus（fw876/helloworld）"
 fi
 
 # ---------------------------------------------------------

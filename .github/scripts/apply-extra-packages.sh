@@ -10,7 +10,7 @@
 #   OPT_RTL9617C_QOS_V1 / OPT_RTL9617C_IPTV_V2 / OPT_RTL9617C_MULTIWAN /
 #   OPT_RTL9617C_STATUS_TEMP
 #       true | false（PON/PE/QoS-v2/IPTV/状态挂件默认 true，QoS-v1/MultiWAN 默认 false）
-#   OPT_OPENCLASH / OPT_PASSWALL2 / OPT_MOSDNS / OPT_LUCKY / OPT_WIREGUARD
+#   OPT_OPENCLASH / OPT_PASSWALL2 / OPT_SSR_PLUS / OPT_MOSDNS / OPT_LUCKY / OPT_WIREGUARD
 #       true | false（默认 false）
 #   EXTRA_PACKAGES
 #       空格 / 逗号分隔的额外 package 名
@@ -122,6 +122,20 @@ fi
 if [ "${OPT_PASSWALL2:-false}" = "true" ]; then
   echo "--- 插件: PassWall 2 ---"
   enable_pkg luci-app-passwall2
+fi
+
+if [ "${OPT_SSR_PLUS:-false}" = "true" ]; then
+  echo "--- 插件: SSR-Plus (fw876/helloworld) ---"
+  enable_pkg luci-app-ssr-plus
+  # ssr-plus 硬依赖 dnsmasq-full，与基础配置中的 dnsmasq 互斥
+  enable_pkg dnsmasq-full
+  disable_pkg dnsmasq
+  # 默认组件：Xray + HTTP 代理为上游默认开；再补上 SSR libev 客户端/服务端
+  for sym in INCLUDE_ShadowsocksR_Libev_Client INCLUDE_ShadowsocksR_Libev_Server; do
+    sed -i "/^# CONFIG_PACKAGE_luci-app-ssr-plus_${sym} is not set$/d; /^CONFIG_PACKAGE_luci-app-ssr-plus_${sym}=/d" "$CONFIG"
+    echo "CONFIG_PACKAGE_luci-app-ssr-plus_${sym}=y" >> "$CONFIG"
+    echo "  + luci-app-ssr-plus_${sym}"
+  done
 fi
 
 if [ "${OPT_MOSDNS:-false}" = "true" ]; then
