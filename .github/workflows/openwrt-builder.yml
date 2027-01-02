@@ -88,6 +88,11 @@ on:
         required: false
         default: false
         type: boolean
+      ssr_plus:
+        description: '可选插件：SSR-Plus（fw876/helloworld，自动切换 dnsmasq-full）'
+        required: false
+        default: false
+        type: boolean
       mosdns:
         description: '可选插件：MosDNS（拉取 sbwml mosdns + luci-app-mosdns + geo2txt，自动替换 feeds 同名包）'
         required: false
@@ -273,6 +278,7 @@ jobs:
       env:
         ADD_OPENCLASH: ${{ github.event.inputs.openclash || 'false' }}
         ADD_PASSWALL2: ${{ github.event.inputs.passwall2 || 'false' }}
+        ADD_SSR_PLUS: ${{ github.event.inputs.ssr_plus || 'false' $}}
         ADD_MOSDNS: ${{ github.event.inputs.mosdns || 'false' }}
         ADD_LUCKY: ${{ github.event.inputs.lucky || 'false' }}
         ADD_FTTR: ${{ github.event.inputs.rtl9617c_fttr || 'true' }}
@@ -375,6 +381,7 @@ jobs:
         OPT_RTL9617C_STATUS_TEMP: ${{ github.event.inputs.rtl9617c_status_temp || 'true' }}
         OPT_OPENCLASH: ${{ github.event.inputs.openclash || 'false' }}
         OPT_PASSWALL2: ${{ github.event.inputs.passwall2 || 'false' }}
+        OPT_SSR_PLUS: ${{ github.event.inputs.ssr_plus || 'false' }}
         OPT_MOSDNS: ${{ github.event.inputs.mosdns || 'false' }}
         OPT_LUCKY: ${{ github.event.inputs.lucky || 'false' }}
         OPT_WIREGUARD: ${{ github.event.inputs.wireguard || 'false' }}
