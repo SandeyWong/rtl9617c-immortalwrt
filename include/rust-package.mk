@@ -40,7 +40,8 @@ CARGO_PKG_VARS= \
 	HOST_CXX=$(HOSTCXX_NOCACHE) \
 	MAKEFLAGS="$(PKG_JOBS)"
 
-CARGO_PKG_ARGS = $(if $(PKG_SKIP_DOWNLOAD),,--offline)
+# 去掉 --offline：外部 feed 的 Rust 包（如 passwall-packages 的 shadowsocks-rust）没有 vendor tarball，需要联网拉 crates
+CARGO_PKG_ARGS =
 
 ifeq ($(strip $(RUST_PKG_LOCKED)),1)
   CARGO_PKG_ARGS += --locked

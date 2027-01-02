@@ -69,7 +69,8 @@ ifeq ($(CONFIG_USE_MUSL),y)
   endif
 endif
 
-CARGO_RUSTFLAGS+=-Ctarget-feature=-crt-static $(RUSTC_LDFLAGS) \
+# -Cprefer-dynamic=no：静态链接 libstd，避免外部 Rust 包（如 shadowsocks-rust）打包时缺 libstd-*.so 依赖
+CARGO_RUSTFLAGS+=-Ctarget-feature=-crt-static -Cprefer-dynamic=no $(RUSTC_LDFLAGS) \
 	$(if $(CONFIG_DEBUG),,-Cpanic=abort -Cforce-unwind-tables=no)
 
 ifeq ($(HOST_OS),Darwin)

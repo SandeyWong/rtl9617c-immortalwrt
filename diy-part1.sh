@@ -328,6 +328,18 @@ if [ "$ADD_PASSWALL2" = "true" ]; then
     echo "::error::openwrt-passwall-packages 拉取失败"
     exit 1
   fi
+  #  本源码树动态链接  libstd：shadowsocks-rust  需用  RUST_PKG_DEPENDS  声明  libstd-rust，
+  #只写RUST_ARCH_DEPENDS会在打包时报缺libstd-*.so（Builder#5/#7）
+  SS_MK="$PKG_DIR/openwrt-passwall-packages/shadowsocks-rust/Makefile"
+  if  [  -f  "$SS_MK"  ]  &&  grep  -q  'RUST_ARCH_DEPENDS'  "$SS_MK";  then
+  sed  -i  's/\$(RUST_ARCH_DEPENDS)/$(RUST_PKG_DEPENDS)/'  "$SS_MK"
+  grep  -q  'RUST_PKG_DEPENDS'  "$SS_MK"  ||  {  echo  "::error::shadowsocks-rust  DEPENDS  修正失败";  exit  1;  }
+  echo  "✅  已修正shadowsocks-rust  DEPENDS  ->  RUST_PKG_DEPENDS（声明libstd-rust）"
+  else
+  echo  "::error::shadowsocks-rust  Makefile  不存在或结构变化，无法修正  DEPENDS"
+  exit  1
+  fi
+
 fi
 
 # ---------------------------------------------------------
